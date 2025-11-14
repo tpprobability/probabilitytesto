@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ – The Probablys</title>
+    <!-- Now linking to the merged stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="background-animation"></div>
+
+    <header class="navbar">
+        <div class="logo">The Probablys</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="store.html">Store</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <section class="hero">
+            <h1>Frequently Asked Questions</h1>
+            <p>
+                Have a question about our process, services, or team? We've got you covered.
+            </p>
+        </section>
+    
+        <section class="faq-container reveal">
+            <div class="faq-item">
+                <h3 class="faq-question">
+                    What kind of projects do you work on?
+                    <span class="arrow">&darr;</span>
+                </h3>
+                <p class="faq-answer">
+                    We specialize in building innovative web applications and creative digital experiences. We also take on projects involving brand strategy, visual identity, and product design.
+                </p>
+            </div>
+    
+            <div class="faq-item">
+                <h3 class="faq-question">
+                    What is your process like?
+                    <span class="arrow">&darr;</span>
+                </h3>
+                <p class="faq-answer">
+                    Our process is highly collaborative and iterative. We start with a discovery phase to understand your goals, move to ideation and prototyping, and then proceed with development and testing. We believe in keeping you involved every step of the way.
+                </p>
+            </div>
+    
+            <div class="faq-item">
+                <h3 class="faq-question">
+                    How much do your services cost?
+                    <span class="arrow">&darr;</span>
+                </h3>
+                <p class="faq-answer">
+                    Project costs vary widely depending on the scope and complexity. We offer a transparent pricing model and can provide a detailed quote after an initial consultation.
+                </p>
+            </div>
+    
+            <div class="faq-item">
+                <h3 class="faq-question">
+                    Do you work with startups?
+                    <span class="arrow">&darr;</span>
+                </h3>
+                <p class="faq-answer">
+                    Absolutely! We love working with forward-thinking startups and small businesses to help them establish their digital presence and grow their brand.
+                </p>
+            </div>
+    
+            <div class="faq-item">
+                <h3 class="faq-question">
+                    How do I get started?
+                    <span class="arrow">&darr;</span>
+                </h3>
+                <p class="faq-answer">
+                    It's easy! Simply head over to our contact page and fill out the form, or send us an email. We'll schedule a consultation to discuss your project idea and see how we can help.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2025 The Probablys. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const faqItems = document.querySelectorAll(".faq-item");
+
+            faqItems.forEach(item => {
+                const question = item.querySelector(".faq-question");
+                const answer = item.querySelector(".faq-answer");
+                const arrow = item.querySelector(".arrow");
+
+                question.addEventListener("click", () => {
+                    const isExpanded = answer.classList.contains("expanded");
+
+                    // Close any other open answers
+                    faqItems.forEach(otherItem => {
+                        const otherAnswer = otherItem.querySelector(".faq-answer");
+                        const otherArrow = otherItem.querySelector(".arrow");
+                        if (otherAnswer !== answer) {
+                            otherAnswer.classList.remove("expanded");
+                            otherArrow.classList.remove("rotated");
+                        }
+                    });
+
+                    // Toggle the current answer
+                    answer.classList.toggle("expanded");
+                    arrow.classList.toggle("rotated");
+                });
+            });
+        });
+    </script>
+</body>
+</html>
